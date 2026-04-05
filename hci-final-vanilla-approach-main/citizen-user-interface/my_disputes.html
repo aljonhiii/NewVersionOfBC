@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Disputes - Barangay Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style> 
+        body { font-family: 'Inter', sans-serif; background-color: #F1F5F9; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        tbody tr { transition: all 0.2s ease-in-out; }
+        tbody tr:hover { transform: translateY(-1px); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); z-index: 10; position: relative; background-color: #ffffff; }
+
+        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out forwards; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-gray-900 font-sans antialiased overflow-hidden flex h-screen w-full relative">
+
+<aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between hidden md:flex h-full flex-shrink-0 z-20 shadow-[4px_0_24px_rgba(0,0,0,0.02)]">
+        
+        <div class="flex-1 overflow-y-auto overflow-x-hidden pb-6 custom-scrollbar">
+            
+            <div class="h-[72px] flex items-center px-6 border-b border-slate-100 sticky top-0 bg-white/90 backdrop-blur-md z-10">
+                <a href="../index.html" class="inline-flex items-center gap-2 hover:opacity-80 transition-opacity">
+                    <span class="bg-gray-900 text-white font-black text-xl px-2 py-0.5 rounded-lg tracking-tight shadow-sm">iM</span>
+                    <span class="text-gray-900 font-black text-xl tracking-tight">ISSUE</span>
+                </a>
+            </div>
+
+            <nav class="px-4 pt-6 space-y-8">
+                
+        <div class="space-y-1.5">
+                    <p class="px-3 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em] mb-3">Public Reports</p>
+                    
+                    <a href="citezen_dashboard.html" class="group flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-blue-50 hover:text-blue-700 rounded-xl text-sm font-semibold transition-all duration-200">
+                        <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        File a Report
+                    </a>
+                    <p class="px-3 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em] mb-3">Track Reports</p>
+                    <a href="track_reports.html" class="group flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-blue-50 hover:text-blue-700 rounded-xl text-sm font-semibold transition-all duration-200">
+                        <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                        Track Submissions
+                    </a>
+                    
+
+                       <p class="px-3 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em] mb-3">Community Reports</p>
+                    <a href="community_feed.html" class="group flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-blue-50 hover:text-blue-700 rounded-xl text-sm font-semibold transition-all duration-200">
+                        <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+                        Community Feed
+                    </a>
+                </div>
+
+
+                <div class="space-y-1.5">
+                    <p class="px-3 text-[10px] font-black text-amber-500 uppercase tracking-[0.15em] mb-3 flex items-center gap-1.5">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        Confidential
+                    </p>
+                    
+                    <a href="my_disputes.html" class="group flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-amber-50 hover:text-amber-800 rounded-xl text-sm font-semibold transition-all duration-200">
+                        <svg class="w-5 h-5 text-slate-400 group-hover:text-amber-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
+                        My Mediation Cases
+                    </a>
+                </div>
+
+                <div class="space-y-1.5">
+                    <p class="px-3 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em] mb-3">E-Services</p>
+                    
+                    <a href="request_documents.html" class="group flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-blue-50 hover:text-blue-700 rounded-xl text-sm font-semibold transition-all duration-200">
+                        <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        Document Requests
+                    </a>
+                </div>
+
+                <div class="space-y-1.5">
+                    <p class="px-3 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em] mb-3">Preferences</p>
+                    
+                    <a href="account_settings.html" class="group flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 rounded-xl text-sm font-semibold transition-all duration-200">
+                        <svg class="w-5 h-5 text-slate-400 group-hover:text-slate-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        Profile Settings
+                        <span id="sidebarCompletionBadge" class="ml-auto bg-orange-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-md shadow-sm hidden"></span>
+                    </a>
+                </div>
+
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-slate-100 bg-white z-10 shrink-0">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl shadow-sm p-4 hover:shadow-md transition-shadow duration-200">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="h-10 w-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-sm font-black shadow-inner overflow-hidden" id="miniProfilePicContainer">
+                        <span id="userInitial">C</span>
+                    </div>
+                    <div class="overflow-hidden flex-1">
+                        <p id="profileName" class="text-sm font-black text-slate-900 truncate">Loading...</p>
+                        <p id="profileID" class="text-[11px] font-bold text-slate-500 truncate mt-0.5">Registered Citizen</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="w-full bg-white border border-slate-200 text-slate-600 py-2 rounded-xl text-xs font-bold hover:text-red-600 hover:bg-red-50 hover:border-red-100 transition-all duration-200 shadow-sm group flex items-center justify-center gap-2">
+                    Sign Out
+                    <svg class="w-3.5 h-3.5 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        
+        <header class="h-[72px] glass-card border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0 z-10 sticky top-0">
+            <div class="flex items-center gap-3">
+                <h1 class="text-xl font-black text-gray-900 tracking-tight">Confidential Records</h1>
+                <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200 uppercase tracking-wider flex items-center gap-1 shadow-sm">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    Private View
+                </span>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto pb-12">
+            <div class="p-6 md:p-10 max-w-7xl mx-auto space-y-6 flex flex-col min-h-full">
+                
+                <div class="relative bg-gradient-to-br from-amber-800 via-red-900 to-rose-900 rounded-3xl p-8 md:p-10 text-white shadow-2xl mb-8 overflow-hidden">
+                    <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white opacity-5 blur-2xl"></div>
+                    <div class="absolute bottom-0 right-32 -mb-16 w-48 h-48 rounded-full bg-amber-400 opacity-10 blur-xl"></div>
+                    
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-black tracking-tight mb-2">My Mediation Cases</h2>
+                            <p class="text-amber-100 text-sm md:text-base max-w-lg leading-relaxed">
+                                Securely view hearing schedules, read detailed transcripts from your meetings, and track official resolutions from the Lupon Tagapamayapa.
+                            </p>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="bg-white/10 border border-white/20 backdrop-blur-md p-4 rounded-2xl text-center min-w-[100px]">
+                                <p class="text-[10px] font-bold text-amber-200 uppercase tracking-widest mb-1">Cases</p>
+                                <p class="text-3xl font-black" id="bannerTotal">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 overflow-hidden flex flex-col flex-1">
+                    <div class="px-8 py-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-black text-gray-900 tracking-tight">Active Case Queue</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[900px]">
+                            <thead>
+                                <tr class="bg-gray-50/80 text-[10px] uppercase tracking-widest text-slate-500 font-bold border-b border-gray-100">
+                                    <th class="px-8 py-5">Reference ID</th>
+                                    <th class="px-6 py-5">Date Filed</th>
+                                    <th class="px-6 py-5">Respondent(s)</th>
+                                    <th class="px-6 py-5">Current Status</th>
+                                    <th class="px-8 py-5 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="disputesTableBody" class="divide-y divide-gray-50 text-sm">
+                                </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="px-8 py-5 border-t border-gray-100 bg-gray-50/50 flex items-center justify-between mt-auto">
+                        <p class="text-xs text-slate-500 font-medium" id="paginationInfo">Showing 0 entries</p>
+                        <div class="flex gap-2">
+                            <button onclick="changePage(-1)" id="prevBtn" class="px-4 py-2 border border-gray-200 bg-white text-slate-600 rounded-lg text-xs font-bold hover:bg-gray-50 hover:text-black transition disabled:opacity-50 disabled:cursor-not-allowed shadow-sm">Previous</button>
+                            <button onclick="changePage(1)" id="nextBtn" class="px-4 py-2 border border-gray-200 bg-white text-slate-600 rounded-lg text-xs font-bold hover:bg-gray-50 hover:text-black transition disabled:opacity-50 disabled:cursor-not-allowed shadow-sm">Next</button>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+
+    <div id="fileModal" class="fixed inset-0 z-[100] flex items-center justify-center hidden bg-slate-900/60 backdrop-blur-md transition-opacity p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-5xl w-full mx-4 overflow-hidden border border-gray-100 flex flex-col max-h-[90vh] min-h-[75vh] transform transition-transform duration-300 scale-95" id="modalContent">
+            
+            <div class="px-8 py-5 border-b border-gray-100 flex justify-between items-center bg-gradient-to-r from-amber-50 to-white shrink-0 shadow-sm z-10">
+                <div class="flex items-center gap-4">
+                    <div class="p-2.5 bg-amber-100 text-amber-700 rounded-xl">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-slate-900 tracking-tight">Official Case Dossier</h3>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <span id="modalCaseId" class="text-[11px] font-black text-amber-700 tracking-widest uppercase bg-white border border-amber-200 px-2 py-0.5 rounded shadow-sm"></span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="closeFileModal()" class="text-slate-400 hover:text-red-500 transition p-2 bg-white hover:bg-red-50 rounded-xl border border-gray-200 shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <div class="flex flex-1 overflow-hidden bg-slate-50/50">
+                
+                <div class="w-64 bg-white border-r border-gray-200 p-6 flex flex-col shrink-0 overflow-y-auto">
+                    <h4 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Mediation Steps</h4>
+                    <div id="modalTabsContainer" class="space-y-2 relative before:absolute before:inset-0 before:ml-[15px] before:-translate-x-px before:w-0.5 before:bg-gray-100 before:-z-10">
+                        </div>
+
+                    <div class="mt-auto pt-6 border-t border-gray-100 relative">
+                        <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Master Status</label>
+                        <select id="updateStatusSelect" disabled class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 outline-none cursor-not-allowed appearance-none">
+                            <option value="Pending Lupon Review">Pending Review</option>
+                            <option value="Summon Issued">Summon Issued</option>
+                            <option value="First Mediation">First Mediation (PB)</option>
+                            <option value="Pangkat Hearing 1">Pangkat Hearing 1</option>
+                            <option value="Pangkat Hearing 2">Pangkat Hearing 2</option>
+                            <option value="Pangkat Hearing 3">Pangkat Hearing 3</option>
+                            <option value="Settled">Settled (Closed)</option>
+                            <option value="Failed">Failed (CFA Issued)</option>
+                        </select>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 mt-4">Next Schedule</label>
+                        <input type="text" id="hearingDate" readonly class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs outline-none shadow-inner text-slate-700 cursor-not-allowed font-medium">
+                    </div>
+                </div>
+
+                <div class="flex-1 p-8 overflow-y-auto relative">
+                    
+                    <div id="tab-0" class="tab-content active space-y-6">
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                            <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Involved Parties</h4>
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <p class="text-[11px] font-black text-blue-600 mb-1 tracking-wider uppercase">Complainant</p>
+                                    <p class="text-sm font-bold text-slate-900" id="modalComplainant"></p>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] font-black text-red-600 mb-1 tracking-wider uppercase">Respondent(s)</p>
+                                    <div id="modalRespondent" class="flex flex-col gap-1 text-sm font-bold text-slate-900"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col min-h-[250px]">
+                            <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Initial Statement of Problem</h4>
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 flex-1 overflow-y-auto">
+                                <p class="text-sm text-slate-600 leading-relaxed font-medium whitespace-pre-wrap" id="modalInitialDesc"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-1" class="tab-content space-y-6">
+                        <div class="flex flex-col space-y-4">
+                            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                <label class="block text-[10px] font-black text-blue-600 uppercase tracking-widest mb-2 flex items-center gap-2">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                    1st Hearing Transcripts / Notes
+                                </label>
+                                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl min-h-[100px]"><p id="modalHearing1Notes" class="text-xs text-slate-700 leading-relaxed font-medium whitespace-pre-wrap"></p></div>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                <label class="block text-[10px] font-black text-indigo-600 uppercase tracking-widest mb-2">Witness Statements</label>
+                                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl min-h-[80px]"><p id="modalHearing1Witnesses" class="text-xs text-slate-700 leading-relaxed font-medium whitespace-pre-wrap"></p></div>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                <label class="block text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-2">Meeting Outcome / Temporary Decisions</label>
+                                <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-xl shadow-inner min-h-[60px]"><p id="modalHearing1Decision" class="text-xs text-emerald-900 leading-relaxed font-bold whitespace-pre-wrap"></p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-2" class="tab-content space-y-6">
+                        <div class="flex flex-col space-y-4">
+                            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                <label class="block text-[10px] font-black text-blue-600 uppercase tracking-widest mb-2 flex items-center gap-2">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                    2nd Hearing Transcripts / Notes
+                                </label>
+                                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl min-h-[100px]"><p id="modalHearing2Notes" class="text-xs text-slate-700 leading-relaxed font-medium whitespace-pre-wrap"></p></div>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                <label class="block text-[10px] font-black text-indigo-600 uppercase tracking-widest mb-2">Witness Statements</label>
+                                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl min-h-[80px]"><p id="modalHearing2Witnesses" class="text-xs text-slate-700 leading-relaxed font-medium whitespace-pre-wrap"></p></div>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                <label class="block text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-2">Meeting Outcome / Temporary Decisions</label>
+                                <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-xl shadow-inner min-h-[60px]"><p id="modalHearing2Decision" class="text-xs text-emerald-900 leading-relaxed font-bold whitespace-pre-wrap"></p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-3" class="tab-content space-y-6">
+                        <div class="flex flex-col space-y-4">
+                            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                <label class="block text-[10px] font-black text-blue-600 uppercase tracking-widest mb-2 flex items-center gap-2">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                    3rd Hearing Transcripts / Notes
+                                </label>
+                                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl min-h-[100px]"><p id="modalHearing3Notes" class="text-xs text-slate-700 leading-relaxed font-medium whitespace-pre-wrap"></p></div>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                <label class="block text-[10px] font-black text-indigo-600 uppercase tracking-widest mb-2">Witness Statements</label>
+                                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl min-h-[80px]"><p id="modalHearing3Witnesses" class="text-xs text-slate-700 leading-relaxed font-medium whitespace-pre-wrap"></p></div>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                                <label class="block text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-2">Meeting Outcome / Temporary Decisions</label>
+                                <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-xl shadow-inner min-h-[60px]"><p id="modalHearing3Decision" class="text-xs text-emerald-900 leading-relaxed font-bold whitespace-pre-wrap"></p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-4" class="tab-content h-full flex flex-col justify-center">
+                        <div class="bg-amber-50 border border-amber-200 p-8 rounded-3xl shadow-sm flex flex-col relative overflow-hidden min-h-[300px] items-center justify-center text-center">
+                            <div class="absolute top-0 right-0 w-48 h-48 bg-amber-100 rounded-bl-full -z-10 opacity-50"></div>
+                            <h4 class="text-sm font-black text-amber-800 uppercase tracking-widest mb-4">Official Final Resolution</h4>
+                            <div class="bg-white/60 backdrop-blur-md border border-amber-100 p-6 rounded-xl w-full max-w-xl shadow-inner text-left">
+                                <p id="modalDecisionNotes" class="text-sm text-slate-800 leading-relaxed font-semibold whitespace-pre-wrap"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="px-8 py-5 border-t border-gray-100 bg-white flex justify-between items-center shrink-0 z-10 shadow-[0_-4px_20px_rgba(0,0,0,0.02)]">
+                <div class="text-xs font-bold text-gray-400 uppercase tracking-widest flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    Official Read-Only Copy
+                </div>
+                <button onclick="closeFileModal()" class="bg-gray-900 text-white px-8 py-2.5 rounded-xl text-xs font-bold shadow-md hover:bg-black transition transform hover:-translate-y-0.5">Close Case File</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../database.js"></script>
+
+    <script>
+        let currentUser = null;
+        let myDisputes = [];
+        let tablePage = 1;
+        const itemsPerPage = 5;
+
+
+
+        
+
+
+        
+
+
+        function checkProfileCompletion(user) {
+    // List of fields to check
+    const requiredKeys = ['phone', 'address', 'weight', 'height', 'bloodType', 'civilStatus', 'education', 'employment', 'income', 'householdSize', 'isHeadOfFamily', 'dwellingType', 'householdNumber', 'emergencyName', 'emergencyRel', 'emergencyPhone'];
+    
+    let filledCount = user.profilePic && user.profilePic.startsWith('data:image') ? 1 : 0;
+    
+    requiredKeys.forEach(key => { 
+        if (user[key] && String(user[key]).trim() !== "") filledCount++; 
+    });
+    
+    // Calculate percentage
+    const percentage = Math.round((filledCount / (requiredKeys.length + 1)) * 100);
+    
+    // Trigger the UI update
+    updateBadges(percentage);
+}
+        window.onload = function() {
+            initDatabase();
+            const sessionData = localStorage.getItem('brgy_active_session') || sessionStorage.getItem('brgy_active_session');
+            if (!sessionData) { window.location.href = '../login/login.html'; return; }
+            
+            currentUser = JSON.parse(sessionData);
+            document.getElementById('profileName').innerText = `${currentUser.firstName} ${currentUser.lastName}`;
+            document.getElementById('userInitial').innerText = currentUser.firstName.charAt(0).toUpperCase();
+            checkProfileCompletion(currentUser);
+            loadUserDisputes();
+        };
+
+        function logout() {
+            localStorage.removeItem('brgy_active_session');
+            sessionStorage.removeItem('activeSession');
+            window.location.href = '../login/login.html'; 
+        }
+
+        // ==========================================
+        // FETCH & RENDER TABLE 
+        // ==========================================
+        function loadUserDisputes() {
+            const tableBody = document.getElementById('disputesTableBody');
+            
+            let allReports = [];
+            try { allReports = getTable('brgy_reports'); } catch(e) {}
+            if (!allReports || allReports.length === 0) { allReports = JSON.parse(localStorage.getItem('barangayReports')) || []; }
+            
+            myDisputes = allReports.filter(report => {
+                const matchesUser = (report.residentID === currentUser.residentID) || (report.complainantEmail === currentUser.email);
+                const isDisputeCase = (report.reportType === 'Lupon Dispute') || (report.isDispute === true);
+                return matchesUser && isDisputeCase;
+            });
+            
+            myDisputes.reverse(); 
+            document.getElementById('bannerTotal').innerText = myDisputes.length;
+
+            if (myDisputes.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="6" class="px-8 py-16 text-center text-slate-400">No active cases found.</td></tr>`;
+                return;
+            }
+
+            const startIdx = (tablePage - 1) * itemsPerPage;
+            const endIdx = startIdx + itemsPerPage;
+            const paginatedItems = myDisputes.slice(startIdx, endIdx);
+
+            tableBody.innerHTML = ''; 
+
+            paginatedItems.forEach(report => {
+                let respondentText = "N/A";
+                if(report.respondents && Array.isArray(report.respondents) && report.respondents.length > 0) {
+                    respondentText = report.respondents.length > 1 ? `${report.respondents[0]} <span class="text-slate-400 text-xs font-medium">+${report.respondents.length - 1} more</span>` : report.respondents[0];
+                } else if (report.respondentName) { respondentText = report.respondentName; }
+
+                let currentStatus = report.status || "Pending Lupon Review";
+                let statusColor = "text-orange-700 bg-orange-50 border-orange-200";
+                if(currentStatus === 'Settled') statusColor = "text-green-800 bg-green-50 border-green-200";
+                else if(currentStatus === 'Failed') statusColor = "text-red-700 bg-red-50 border-red-200";
+                else if(currentStatus !== 'Pending Lupon Review' && currentStatus !== 'Pending Verification') statusColor = "text-blue-700 bg-blue-50 border-blue-200";
+
+                const statusBadge = `<span class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold border ${statusColor} tracking-wider uppercase shadow-sm">${currentStatus}</span>`;
+                const refId = report.reportID || report.reportId || "Unknown-ID";
+
+                const row = document.createElement('tr');
+                row.className = "bg-white group cursor-default";
+                row.innerHTML = `
+                    <td class="px-8 py-5 whitespace-nowrap font-black text-slate-900">${refId}</td>
+                    <td class="px-6 py-5 whitespace-nowrap text-slate-500 text-xs font-medium">${report.timestamp || report.dateSubmitted || 'Recent'}</td>
+                    <td class="px-6 py-5 whitespace-nowrap text-slate-700 font-bold">${respondentText}</td>
+                    <td class="px-6 py-5 whitespace-nowrap">${statusBadge}</td>
+                    <td class="px-8 py-5 whitespace-nowrap text-right">
+                        <button onclick="openFileModal('${refId}')" class="bg-white border border-slate-200 text-amber-700 hover:bg-amber-50 hover:border-amber-200 px-5 py-2.5 rounded-xl text-xs font-bold shadow-sm transition transform hover:-translate-y-0.5">
+                            Open Case File
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+
+            document.getElementById('paginationInfo').innerText = `Showing ${startIdx + 1} to ${Math.min(endIdx, myDisputes.length)} of ${myDisputes.length} entries`;
+            document.getElementById('prevBtn').disabled = tablePage === 1;
+            document.getElementById('nextBtn').disabled = tablePage === Math.ceil(myDisputes.length / itemsPerPage);
+        }
+
+        function changePage(delta) { tablePage += delta; renderTable(); }
+
+        // ==========================================
+        // 🌟 DOSSIER MODAL LOGIC (READ-ONLY)
+        // ==========================================
+        function openFileModal(reportId) {
+            const report = myDisputes.find(r => r.reportID === reportId || r.reportId === reportId);
+            if (!report) return;
+
+            // 1. Info
+            document.getElementById('modalCaseId').innerText = `Ref: ${report.reportID || report.reportId}`;
+            document.getElementById('modalComplainant').innerText = report.residentName || report.complainantName;
+            document.getElementById('modalInitialDesc').innerText = report.description || "No description provided.";
+            
+            if(report.respondents && Array.isArray(report.respondents) && report.respondents.length > 0) {
+                document.getElementById('modalRespondent').innerHTML = report.respondents.map(r => `<div>• ${r}</div>`).join('');
+            } else if (report.respondentName) { document.getElementById('modalRespondent').innerText = report.respondentName; } 
+            else { document.getElementById('modalRespondent').innerText = "None listed"; }
+            
+            // 2. Dropdown Status with Checkmarks
+            const statusSelect = document.getElementById('updateStatusSelect');
+            const options = Array.from(statusSelect.options);
+            const stages = ["Pending Lupon Review", "Summon Issued", "First Mediation", "Pangkat Hearing 1", "Pangkat Hearing 2", "Pangkat Hearing 3", "Settled"];
+            
+            let currentIndex = stages.indexOf(report.status);
+            if (report.status === 'Failed') currentIndex = stages.length; 
+            if (currentIndex === -1) currentIndex = 0; 
+
+            options.forEach((opt, index) => {
+                let cleanText = opt.text.replace('✓ ', ''); 
+                if (index <= currentIndex && opt.value !== 'Pending Lupon Review') {
+                    opt.text = '✓ ' + cleanText;
+                } else {
+                    opt.text = cleanText;
+                }
+            });
+            statusSelect.value = report.status || 'Pending Lupon Review';
+
+            // 3. Hearing Date
+            if (report.hearingDate) {
+                const d = new Date(report.hearingDate);
+                document.getElementById('hearingDate').value = d.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+            } else { document.getElementById('hearingDate').value = "TBA (To Be Announced)"; }
+
+            // 4. UNLOCK TABS BASED ON PROGRESS
+            const s = report.status || '';
+            let unlockedLevel = 0; 
+            
+            if(s === 'Summon Issued' || s === 'First Mediation') unlockedLevel = 1;
+            if(s === 'Pangkat Hearing 1' || s === 'Pangkat Hearing 2') unlockedLevel = 2; 
+            if(s === 'Pangkat Hearing 3') unlockedLevel = 3; 
+            if(s === 'Settled' || s === 'Failed') unlockedLevel = 4;
+
+            // Failsafe Unlocks based on data presence
+            if (report.discussionNotes) unlockedLevel = Math.max(unlockedLevel, 1);
+            if (report.hearing2Notes) unlockedLevel = Math.max(unlockedLevel, 2);
+            if (report.hearing3Notes) unlockedLevel = Math.max(unlockedLevel, 3);
+            if (report.decisionNotes) unlockedLevel = Math.max(unlockedLevel, 4);
+
+            const tabsContainer = document.getElementById('modalTabsContainer');
+            const steps = [
+                { id: 0, name: "Case Intake" },
+                { id: 1, name: "1st Hearing" },
+                { id: 2, name: "2nd Hearing" },
+                { id: 3, name: "3rd Hearing" },
+                { id: 4, name: "Final Resolution" }
+            ];
+
+            tabsContainer.innerHTML = steps.map(step => {
+                const isUnlocked = step.id <= unlockedLevel;
+                const isCurrentActive = step.id === 0; 
+                
+                let baseClasses = "relative flex items-center w-full text-left p-3 rounded-xl transition-all duration-200 z-10";
+                let iconHtml = "", textClasses = "";
+
+                if (!isUnlocked) {
+                    baseClasses += " opacity-50 cursor-not-allowed";
+                    textClasses = "text-slate-400 font-medium";
+                    iconHtml = `<div class="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center mr-3 shrink-0"><svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>`;
+                } else {
+                    baseClasses += isCurrentActive ? " bg-amber-50 border border-amber-200 shadow-sm tab-btn-active" : " hover:bg-slate-50 border border-transparent tab-btn";
+                    textClasses = isCurrentActive ? "text-amber-800 font-black" : "text-slate-700 font-bold";
+                    iconHtml = `<div class="w-7 h-7 rounded-full bg-white border border-amber-500 text-amber-600 shadow-sm flex items-center justify-center mr-3 shrink-0"><span class="text-xs font-black">${step.id + 1}</span></div>`;
+                }
+
+                return `
+                    <button onclick="switchTab(${step.id})" id="btn-tab-${step.id}" class="${baseClasses}" ${!isUnlocked ? 'disabled' : ''}>
+                        ${iconHtml}
+                        <span class="text-xs tracking-wide ${textClasses}">${step.name}</span>
+                    </button>
+                `;
+            }).join('');
+
+
+            // 5. LOAD ALL 10 TEXT BOXES (INTO P TAGS)
+            const setVal = (id, val, fallback) => {
+                document.getElementById(id).innerText = val && val.trim() !== "" ? val : fallback;
+            };
+
+            setVal('modalHearing1Notes', report.discussionNotes, "Waiting for transcripts...");
+            setVal('modalHearing1Witnesses', report.witnessStatements, "No witnesses recorded.");
+            setVal('modalHearing1Decision', report.hearing1Decision, "Meeting ongoing or awaiting Lupon decision.");
+
+            setVal('modalHearing2Notes', report.hearing2Notes, "Waiting for transcripts...");
+            setVal('modalHearing2Witnesses', report.witnessStatements2, "No witnesses recorded.");
+            setVal('modalHearing2Decision', report.hearing2Decision, "Meeting ongoing or awaiting Lupon decision.");
+
+            setVal('modalHearing3Notes', report.hearing3Notes, "Waiting for transcripts...");
+            setVal('modalHearing3Witnesses', report.witnessStatements3, "No witnesses recorded.");
+            setVal('modalHearing3Decision', report.hearing3Decision, "Meeting ongoing or awaiting Lupon decision.");
+
+            setVal('modalDecisionNotes', report.decisionNotes, "Case is still pending final resolution.");
+
+            switchTab(0);
+
+            // Animate Modal In
+            const modalEl = document.getElementById('fileModal');
+            const contentEl = document.getElementById('modalContent');
+            modalEl.classList.remove('hidden');
+            setTimeout(() => { contentEl.classList.remove('scale-95'); contentEl.classList.add('scale-100'); }, 10);
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+
+            document.querySelectorAll('[id^="btn-tab-"]').forEach(btn => {
+                if(!btn.disabled) {
+                    btn.classList.remove('bg-amber-50', 'border-amber-200', 'shadow-sm');
+                    btn.classList.add('border-transparent', 'hover:bg-slate-50');
+                    btn.querySelector('span:nth-child(2)').classList.replace('text-amber-800', 'text-slate-700');
+                    btn.querySelector('span:nth-child(2)').classList.replace('font-black', 'font-bold');
+                    let iconDiv = btn.querySelector('div');
+                    iconDiv.classList.remove('border-amber-500', 'text-amber-600', 'shadow-sm');
+                    iconDiv.classList.add('border-slate-300', 'text-slate-400');
+                }
+            });
+
+            let activeBtn = document.getElementById(`btn-tab-${tabId}`);
+            if(activeBtn && !activeBtn.disabled) {
+                activeBtn.classList.add('bg-amber-50', 'border-amber-200', 'shadow-sm');
+                activeBtn.classList.remove('border-transparent', 'hover:bg-slate-50');
+                activeBtn.querySelector('span:nth-child(2)').classList.replace('text-slate-700', 'text-amber-800');
+                activeBtn.querySelector('span:nth-child(2)').classList.replace('font-bold', 'font-black');
+                let iconDiv = activeBtn.querySelector('div');
+                iconDiv.classList.add('border-amber-500', 'text-amber-600', 'shadow-sm');
+                iconDiv.classList.remove('border-slate-300', 'text-slate-400');
+            }
+        }
+
+
+function updateBadges(percentage) {
+    const sidebarBadge = document.getElementById('sidebarCompletionBadge');
+    const mainBanner = document.getElementById('completionBanner');
+    const pBar = document.getElementById('completionBar');
+    const pText = document.getElementById('completionText');
+
+    // Update Progress Bar (only if it exists on this page)
+    if(pBar) pBar.style.width = `${percentage}%`;
+    if(pText) pText.innerText = `${percentage}%`;
+
+    if (percentage < 100) {
+        if(sidebarBadge) {
+            sidebarBadge.innerText = `${percentage}%`;
+            sidebarBadge.classList.remove('hidden');
+        }
+        if(mainBanner) mainBanner.classList.remove('hidden');
+    } else {
+        if(sidebarBadge) sidebarBadge.classList.add('hidden');
+        if(mainBanner) mainBanner.classList.add('hidden');
+    }
+}
+
+        // CLOSE MODAL FIX
+        function closeFileModal() {
+            const contentEl = document.getElementById('modalContent');
+            contentEl.classList.remove('scale-100');
+            contentEl.classList.add('scale-95');
+            setTimeout(() => { document.getElementById('fileModal').classList.add('hidden'); }, 150);
+        }
+    </script>
+</body>
+</html>
